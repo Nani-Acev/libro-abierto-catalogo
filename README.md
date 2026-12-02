@@ -19,6 +19,8 @@ src/
 ├── busqueda.js
 ├── busquedaBinaria.js
 ├── compararBusquedas.js
+├── mergeSort.js
+├── laboratorioOrdenamientos.js
 └── catalogo.js
 bitacora.md
 README.md
@@ -42,6 +44,12 @@ Para comparar el rendimiento de búsquedas:
 
 ```bash
 node src/compararBusquedas.js
+```
+
+Para ejecutar las pruebas y mediciones de los algoritmos de ordenamiento:
+
+```bash
+node src/laboratorioOrdenamientos.js
 ```
 
 ## Consultas soportadas
@@ -73,6 +81,7 @@ Se agregan tres registros adicionales que comparten el ISBN del primer libro, pe
 - Búsqueda binaria recursiva: O(log n).
 - Primera ocurrencia y recorrido de copias: O(log n + k), donde `k` es la cantidad de copias encontradas.
 - Ordenamiento inicial: O(n log n), según el algoritmo de ordenamiento utilizado por el motor.
+- Merge Sort: O(n log n) en mejor, promedio y peor caso; usa O(n) de memoria adicional y es estable.
 
 ## Versión
 

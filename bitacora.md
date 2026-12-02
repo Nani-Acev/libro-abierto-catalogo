@@ -488,3 +488,69 @@ El máximo de referencia para la búsqueda binaria se calcula con `ceil(log2(n +
 ### Conclusión
 
 El buscador integrado selecciona búsqueda lineal cuando los datos no están ordenados por el campo consultado y búsqueda binaria cuando el catálogo está ordenado por ISBN. La variante de primera ocurrencia permite localizar el inicio del bloque de copias repetidas y contarlas recorriendo únicamente los registros contiguos.
+
+## MiniReto 9
+
+### Merge Sort estable
+
+Se implementaron `mezclar(izquierda, derecha, comparar)` y `mergeSort(arreglo, comparar)` en `src/mergeSort.js`. La función de mezcla recibe dos arreglos ya ordenados y los recorre con dos índices. Cuando el comparador devuelve cero, toma primero el elemento de la izquierda, conservando el orden original de elementos equivalentes. `mergeSort` devuelve una copia en el caso base, divide con `slice`, ordena recursivamente ambas mitades y las mezcla. No depende de `.sort()` y acepta cualquier comparador que devuelva un número negativo, cero o positivo.
+
+Prueba aislada de mezcla: `[1924, 1967, 2006]` con `[1999, 2004, 2007]` produce `[1924, 1967, 1999, 2004, 2006, 2007]`.
+
+### Árbol de divisiones y mezclas
+
+Entrada: `[2006, 1967, 2004, 1924, 1999, 2007, 1988, 2002]`.
+
+```text
+Divisiones
+[2006, 1967, 2004, 1924, 1999, 2007, 1988, 2002]
+├── [2006, 1967, 2004, 1924]
+│   ├── [2006, 1967] → [2006] + [1967]
+│   └── [2004, 1924] → [2004] + [1924]
+└── [1999, 2007, 1988, 2002]
+    ├── [1999, 2007] → [1999] + [2007]
+    └── [1988, 2002] → [1988] + [2002]
+
+Mezclas (de abajo hacia arriba)
+[1967] + [2006] → [1967, 2006]
+[1924] + [2004] → [1924, 2004]
+[1967, 2006] + [1924, 2004] → [1924, 1967, 2004, 2006]
+[1999] + [2007] → [1999, 2007]
+[1988] + [2002] → [1988, 2002]
+[1999, 2007] + [1988, 2002] → [1988, 1999, 2002, 2007]
+[1924, 1967, 2004, 2006] + [1988, 1999, 2002, 2007]
+→ [1924, 1967, 1988, 1999, 2002, 2004, 2006, 2007]
+```
+
+### Comparaciones y escala
+
+El laboratorio `node src/laboratorioOrdenamientos.js` genera catálogos deterministas de tamaños 1.000, 10.000 y 100.000, cuenta las llamadas al comparador y las contrasta con `n·log₂(n)`. Para la muestra usada, las cantidades exactas se muestran al ejecutar el programa y quedan por debajo de esa referencia. El número de comparaciones puede variar con la entrada; el límite asintótico O(n log n) se mantiene para cualquier orden de entrada porque siempre divide en mitades y cada nivel de mezcla procesa como máximo n elementos.
+
+| n | Comparaciones medidas | Referencia n·log₂(n) | ¿Debajo? |
+|---:|---:|---:|:---:|
+| 1.000 | 8.673 | 9.965,78 | Sí |
+| 10.000 | 120.149 | 132.877,12 | Sí |
+| 100.000 | 1.533.322 | 1.660.964,05 | Sí |
+
+### Estabilidad
+
+Se ordenaron objetos por año manteniendo etiquetas de su posición original: `2000A, 1999B, 2000C, 1999D, 2000E`. El resultado del experimento es `1999B, 1999D, 2000A, 2000C, 2000E`. Los objetos con el mismo año conservan su orden inicial; por lo tanto, Merge Sort es estable con esta regla de desempate.
+
+### Comparación de tiempos con 4.000 libros
+
+El laboratorio mide Merge Sort frente a burbuja, selección e inserción sobre la misma lista seudoaleatoria de libros, usando `process.hrtime.bigint()`. Ejecuta cada algoritmo una vez y verifica que la salida esté ordenada. Una ejecución registró:
+
+| Algoritmo | Tiempo (ms) | Salida ordenada |
+|---|---:|:---:|
+| Merge Sort | 1,136 | Sí |
+| Burbuja | 94,059 | Sí |
+| Selección | 22,127 | Sí |
+| Inserción | 10,819 | Sí |
+
+En esta ejecución, Merge Sort fue más rápido que los tres algoritmos básicos. Los tiempos dependen del equipo y la carga del sistema; se pueden volver a medir ejecutando el laboratorio.
+
+### Complejidad y memoria
+
+- Mejor, promedio y peor caso: O(n log n), independientemente del orden de entrada.
+- Memoria adicional: O(n) para los arreglos temporales de mezcla (más la pila recursiva O(log n)).
+- La estabilidad se garantiza al tomar primero el elemento de la mitad izquierda en los empates.
