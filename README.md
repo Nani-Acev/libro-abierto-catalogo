@@ -86,3 +86,28 @@ Se agregan tres registros adicionales que comparten el ISBN del primer libro, pe
 ## Versión
 
 v0.1 – Buscador integrado y búsqueda de primera ocurrencia por ISBN.
+
+## Laboratorio Top-K y autocompletar
+
+Este laboratorio implementa dos métodos para encontrar los libros más prestados:
+
+- Top-K utilizando Merge Sort.
+- Top-K mediante selección parcial.
+
+También incluye un sistema de autocompletar títulos que utiliza:
+
+- Merge Sort para ordenar el catálogo por título.
+- Búsqueda binaria para encontrar la primera posición del prefijo.
+- startsWith para identificar las coincidencias.
+
+### Ejecutar
+
+```bash
+node src/laboratorioTopK.js
+```
+
+### Pruebas
+
+El laboratorio compara Top-10 y Top-5.000 sobre 10.000 libros.
+
+También prueba cuatro situaciones de autocompletar: prefijo frecuente, título único, prefijo sin coincidencias y cadena vacía.

@@ -594,3 +594,63 @@ Resultado: el pivote queda en la posición 4 (índice basado en cero). A su izqu
 | Rendimiento | Más predecible | Depende de la elección del pivote |
 
 La ventaja de Merge Sort es que garantiza \(O(n\log n)\), incluso en el peor caso, y es estable. Quick Sort normalmente es rápido y necesita poca memoria auxiliar durante la partición, pero depende de elegir buenos pivotes.
+
+# MiniReto 11: Top-K y autocompletar
+
+## 1. Problema Top-K
+
+Se implementaron dos alternativas para encontrar los libros más prestados.
+
+La primera utiliza Merge Sort para ordenar una copia del catálogo de mayor a menor cantidad de préstamos y seleccionar los primeros K libros.
+
+La segunda utiliza selección parcial, buscando el libro con mayor cantidad de préstamos en cada pasada hasta completar K resultados.
+
+## 2. Comparación de complejidad
+
+| Algoritmo | Complejidad |
+|---|---|
+| Top-K con Merge Sort | O(n log n) |
+| Top-K por selección parcial | O(k · n) |
+
+La selección parcial es conveniente cuando K es pequeño, porque evita ordenar todos los elementos. Merge Sort es más conveniente cuando K es grande.
+
+## 3. Búsqueda por prefijo
+
+Se ordenó una copia del catálogo por título utilizando Merge Sort. Para comparar los títulos se normalizaron los textos, eliminando tildes y diferencias entre mayúsculas y minúsculas.
+
+Se implementó primeraPosicionPrefijo mediante búsqueda binaria. Esta función encuentra la primera posición cuyo título es mayor o igual al prefijo buscado.
+
+Después, autocompletar recorre los títulos desde esa posición y utiliza startsWith para devolver las coincidencias.
+
+## 4. Complejidad del autocompletar
+
+La búsqueda de la primera posición tiene complejidad O(log n).
+
+El recorrido posterior depende de la cantidad de resultados encontrados y del límite solicitado.
+
+Por lo tanto, la complejidad es O(log n + k), donde n es el número de libros y k la cantidad de resultados devueltos, suponiendo que se encuentra el límite solicitado o se agotan las coincidencias.
+
+## 5. Casos de prueba
+
+| Caso | Prefijo | Resultado esperado |
+|---|---|---|
+| Frecuente | la | Devuelve hasta 10 títulos que comienzan con la |
+| Un solo resultado | Título único completo | Devuelve un libro |
+| Sin resultados | zzzzzzzz | Devuelve un arreglo vacío |
+| Cadena vacía | "" | Devuelve los primeros títulos hasta el límite |
+
+## 6. Casos borde
+
+- Si el prefijo está vacío, se devuelven los primeros títulos hasta alcanzar el máximo solicitado.
+- Si no existen coincidencias, se devuelve un arreglo vacío.
+- Si el máximo es cero o negativo, no se devuelve ningún resultado.
+- Si el máximo supera la cantidad de coincidencias, se devuelven solamente las disponibles.
+- La búsqueda no distingue mayúsculas, minúsculas ni tildes.
+
+## 7. Conclusión
+
+Merge Sort permite ordenar eficientemente el catálogo para obtener los libros más prestados y preparar los títulos para el autocompletar.
+
+La selección parcial es útil para valores pequeños de K, mientras que Merge Sort resulta conveniente cuando se necesitan muchos resultados.
+
+La búsqueda binaria permite encontrar el inicio de los títulos coincidentes sin recorrer el catálogo completo, logrando una búsqueda por prefijo de O(log n + k).
