@@ -554,3 +554,43 @@ En esta ejecución, Merge Sort fue más rápido que los tres algoritmos básicos
 - Mejor, promedio y peor caso: O(n log n), independientemente del orden de entrada.
 - Memoria adicional: O(n) para los arreglos temporales de mezcla (más la pila recursiva O(log n)).
 - La estabilidad se garantiza al tomar primero el elemento de la mitad izquierda en los empates.
+
+## Mini Reto 10 
+
+Traza de la primera partición
+Usaremos el esquema Lomuto, que toma el último elemento como pivote.
+
+Arreglo inicial:
+
+[2006, 1967, 2004, 1924, 1999, 2007, 1988, 2002]
+
+El pivote es 2002. Se recorren los demás elementos y se llevan a la izquierda los que sean menores o iguales al pivote.
+
+| Paso | Elemento revisado | Acción | Arreglo |
+|---|---:|---|---|
+| Inicial | — | Pivote = 2002 | `[2006, 1967, 2004, 1924, 1999, 2007, 1988, 2002]` |
+| 1 | 2006 | No se mueve | `[2006, 1967, 2004, 1924, 1999, 2007, 1988, 2002]` |
+| 2 | 1967 | Se intercambia con 2006 | `[1967, 2006, 2004, 1924, 1999, 2007, 1988, 2002]` |
+| 3 | 2004 | No se mueve | `[1967, 2006, 2004, 1924, 1999, 2007, 1988, 2002]` |
+| 4 | 1924 | Se intercambia con 2006 | `[1967, 1924, 2004, 2006, 1999, 2007, 1988, 2002]` |
+| 5 | 1999 | Se intercambia con 2004 | `[1967, 1924, 1999, 2006, 2004, 2007, 1988, 2002]` |
+| 6 | 2007 | No se mueve | `[1967, 1924, 1999, 2006, 2004, 2007, 1988, 2002]` |
+| 7 | 1988 | Se intercambia con 2006 | `[1967, 1924, 1999, 1988, 2004, 2007, 2006, 2002]` |
+| Final | 2002 | Se coloca el pivote en su posición | `[1967, 1924, 1999, 1988, 2002, 2007, 2006, 2004]` |
+
+
+Resultado: el pivote queda en la posición 4 (índice basado en cero). A su izquierda quedan los valores menores o iguales a 2002 y a su derecha los mayores.
+
+# Comparación entre Merge Sort y Quick Sort: complejidad en el mejor, promedio y peor caso, memoria adicional y estabilidad.
+
+| Característica | Merge Sort | Quick Sort |
+|---|---|---|
+| Mejor caso | O(n log n) | O(n log n) |
+| Caso promedio | O(n log n) | O(n log n) |
+| Peor caso | O(n log n) | O(n²) |
+| Memoria adicional | O(n) | O(log n) promedio para la pila |
+| Estabilidad | Sí | No |
+| Ordenamiento en el lugar | No, normalmente utiliza arreglos auxiliares | Sí, mediante particiones e intercambios |
+| Rendimiento | Más predecible | Depende de la elección del pivote |
+
+La ventaja de Merge Sort es que garantiza \(O(n\log n)\), incluso en el peor caso, y es estable. Quick Sort normalmente es rápido y necesita poca memoria auxiliar durante la partición, pero depende de elegir buenos pivotes.
