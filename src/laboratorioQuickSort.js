@@ -1,4 +1,5 @@
 const generarCatalogo = require("./generador");
+const mergeSort = require("./mergeSort");
 
 const {
     ordenarConPivoteFijo,
@@ -25,6 +26,7 @@ function mostrarMedicion(nombre, medicion) {
     console.log(`\n${nombre}`);
     console.log("Comparaciones:", medicion.comparaciones);
     console.log("Tiempo (ms):", medicion.tiempoMs.toFixed(3));
+
     console.log(
         "Orden correcto:",
         estaOrdenado(medicion.arreglo, compararPorAnio)
@@ -33,7 +35,8 @@ function mostrarMedicion(nombre, medicion) {
 
 const catalogoAleatorio = generarCatalogo(CANTIDAD);
 
-const catalogoOrdenado = [...catalogoAleatorio].sort(
+const catalogoOrdenado = mergeSort(
+    catalogoAleatorio,
     compararPorAnio
 );
 
@@ -73,9 +76,21 @@ mostrarMedicion(
 );
 
 const librosParaEstabilidad = [
-    { titulo: "Libro A", anio: 2000, ordenEntrada: 1 },
-    { titulo: "Libro B", anio: 2000, ordenEntrada: 2 },
-    { titulo: "Libro C", anio: 1999, ordenEntrada: 3 }
+    {
+        titulo: "Libro A",
+        anio: 2000,
+        ordenEntrada: 1
+    },
+    {
+        titulo: "Libro B",
+        anio: 2000,
+        ordenEntrada: 2
+    },
+    {
+        titulo: "Libro C",
+        anio: 1999,
+        ordenEntrada: 3
+    }
 ];
 
 const compararPorAnioEstabilidad = (a, b) => a.anio - b.anio;

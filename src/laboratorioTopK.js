@@ -5,7 +5,7 @@ const {
     topPrestadosSeleccion,
     ordenarPorTitulo,
     autocompletar
-} = require("./topK");
+} = require("./topk");
 
 const CANTIDAD = 10000;
 

@@ -5,13 +5,14 @@ function normalizar(texto) {
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
-        .trim();
+        .trim()
+        .replace(/\s+/g, " ");
 }
 
 function topPrestados(libros, k) {
     const cantidad = Math.max(
         0,
-        Math.min(Math.floor(k), libros.length)
+        Math.min(Math.floor(Number(k) || 0), libros.length)
     );
 
     const ordenados = mergeSort(
@@ -25,35 +26,33 @@ function topPrestados(libros, k) {
 function topPrestadosSeleccion(libros, k) {
     const cantidad = Math.max(
         0,
-        Math.min(Math.floor(k), libros.length)
+        Math.min(Math.floor(Number(k) || 0), libros.length)
     );
 
-    const seleccionados = new Array(libros.length).fill(false);
+    const usados = new Array(libros.length).fill(false);
     const resultados = [];
 
     let comparaciones = 0;
 
     for (let i = 0; i < cantidad; i++) {
-        let mejorIndice = -1;
+        let mejor = -1;
 
         for (let j = 0; j < libros.length; j++) {
-            if (seleccionados[j]) {
-                continue;
-            }
+            if (usados[j]) continue;
 
             comparaciones++;
 
             if (
-                mejorIndice === -1 ||
-                libros[j].prestamos > libros[mejorIndice].prestamos
+                mejor === -1 ||
+                libros[j].prestamos > libros[mejor].prestamos
             ) {
-                mejorIndice = j;
+                mejor = j;
             }
         }
 
-        if (mejorIndice !== -1) {
-            seleccionados[mejorIndice] = true;
-            resultados.push(libros[mejorIndice]);
+        if (mejor !== -1) {
+            usados[mejor] = true;
+            resultados.push(libros[mejor]);
         }
     }
 
@@ -61,6 +60,22 @@ function topPrestadosSeleccion(libros, k) {
         libros: resultados,
         comparaciones
     };
+}
+
+function compararTitulo(a, b) {
+    const tituloA = normalizar(
+        typeof a === "string" ? a : a.titulo
+    );
+
+    const tituloB = normalizar(
+        typeof b === "string" ? b : b.titulo
+    );
+
+    return tituloA.localeCompare(tituloB);
+}
+
+function ordenarPorTitulo(libros) {
+    return mergeSort(libros, compararTitulo);
 }
 
 function primeraPosicionPrefijo(titulosOrdenados, prefijo) {
@@ -73,13 +88,7 @@ function primeraPosicionPrefijo(titulosOrdenados, prefijo) {
     while (inicio <= fin) {
         const medio = Math.floor((inicio + fin) / 2);
 
-        const titulo = normalizar(
-            typeof titulosOrdenados[medio] === "string"
-                ? titulosOrdenados[medio]
-                : titulosOrdenados[medio].titulo
-        );
-
-        if (titulo >= buscado) {
+        if (compararTitulo(titulosOrdenados[medio], buscado) >= 0) {
             primera = medio;
             fin = medio - 1;
         } else {
@@ -93,13 +102,14 @@ function primeraPosicionPrefijo(titulosOrdenados, prefijo) {
 function autocompletar(librosOrdenadosPorTitulo, prefijo, max = 10) {
     const buscado = normalizar(prefijo);
 
-    const limite = Math.max(0, Math.floor(max));
+    const limite = Math.max(
+        0,
+        Math.floor(Number(max) || 0)
+    );
 
-    if (limite === 0) {
-        return [];
-    }
+    if (limite === 0) return [];
 
-    const posicion = primeraPosicionPrefijo(
+    const inicio = primeraPosicionPrefijo(
         librosOrdenadosPorTitulo,
         buscado
     );
@@ -107,33 +117,29 @@ function autocompletar(librosOrdenadosPorTitulo, prefijo, max = 10) {
     const resultados = [];
 
     for (
-        let i = posicion;
-        i < librosOrdenadosPorTitulo.length && resultados.length < limite;
+        let i = inicio;
+        i < librosOrdenadosPorTitulo.length &&
+        resultados.length < limite;
         i++
     ) {
-        const libro = librosOrdenadosPorTitulo[i];
-
-        if (!normalizar(libro.titulo).startsWith(buscado)) {
+        if (
+            !normalizar(librosOrdenadosPorTitulo[i].titulo)
+                .startsWith(buscado)
+        ) {
             break;
         }
 
-        resultados.push(libro);
+        resultados.push(librosOrdenadosPorTitulo[i]);
     }
 
     return resultados;
 }
 
-function ordenarPorTitulo(libros) {
-    return mergeSort(libros, (a, b) =>
-        normalizar(a.titulo).localeCompare(normalizar(b.titulo))
-    );
-}
-
 module.exports = {
+    normalizar,
     topPrestados,
     topPrestadosSeleccion,
-    primeraPosicionPrefijo,
-    autocompletar,
     ordenarPorTitulo,
-    normalizar
+    primeraPosicionPrefijo,
+    autocompletar
 };
